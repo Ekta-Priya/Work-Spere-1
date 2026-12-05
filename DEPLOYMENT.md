@@ -26,7 +26,7 @@ Use Node.js `24.22.1` by adding `NODE_VERSION=24.22.1` to the environment. `PORT
 | `ACCESS_TOKEN_SECRET` | New random secret with at least 32 characters |
 | `APP_ORIGIN` | Exact public URL, e.g. `https://<service-name>.onrender.com` (no trailing slash); use your custom domain if applicable |
 | `NODE_ENV` | `production` |
-| `API_PORT` | `4000` |
+| `API_PORT` | `4000` (set this explicitly; the API proxy port is baked into the Next.js build) |
 | `API_HOST` | `127.0.0.1` |
 | `NODE_VERSION` | `24.22.1` |
 | `WORKSPHERE_DEMO_MODE` | Leave unset or set to `false` |

@@ -7,8 +7,9 @@ const apiDirectory = join(workspaceRoot, "api");
 const webDirectory = join(workspaceRoot, "web");
 const apiEntry = join(apiDirectory, "dist", "src", "server.js");
 const nextServer = join(webDirectory, ".next", "standalone", "server.js");
-const apiPort = process.env.API_PORT ?? "4000";
-const webPort = process.env.PORT ?? "3000";
+const apiPort = process.env.API_PORT?.trim() || "4000";
+const apiHost = process.env.API_HOST?.trim() || "127.0.0.1";
+const webPort = process.env.PORT?.trim() || "3000";
 const children = [];
 let stopping = false;
 
@@ -59,7 +60,7 @@ process.once("SIGINT", () => void shutdown(0));
 process.once("SIGTERM", () => void shutdown(0));
 
 start("API", apiEntry, [], apiDirectory, {
-  API_HOST: process.env.API_HOST ?? "127.0.0.1",
+  API_HOST: apiHost,
   API_PORT: apiPort,
 });
 start("Web", nextServer, [], join(webDirectory, ".next", "standalone"), {

@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   async rewrites() {
-    const apiOrigin = `http://127.0.0.1:${process.env.API_PORT ?? "4000"}`;
+    const apiPort = process.env.API_PORT?.trim() || "4000";
+    const apiOrigin = `http://127.0.0.1:${apiPort}`;
     return [
       { source: "/api/:path*", destination: `${apiOrigin}/api/:path*` },
       { source: "/healthz", destination: `${apiOrigin}/healthz` },

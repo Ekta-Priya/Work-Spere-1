@@ -14,8 +14,12 @@ if (!process.env.DATABASE_URL && !demoMode) {
   throw new Error("DATABASE_URL must be configured before starting the API");
 }
 
-const port = Number(process.env.API_PORT ?? process.env.PORT ?? 4000);
-const host = process.env.API_HOST ?? "0.0.0.0";
+const configuredPort = process.env.API_PORT?.trim() || process.env.PORT?.trim() || "4000";
+const port = Number(configuredPort);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error("API_PORT or PORT must be a valid TCP port");
+}
+const host = process.env.API_HOST?.trim() || "0.0.0.0";
 const store = demoMode ? new MemoryStore() : new PostgresStore();
 const server = createServer(createApp(store));
 server.listen(port, host, () => {
