@@ -1,0 +1,4 @@
+task_id,organization_id,assignee_id,status,created_at,completed_at,due_at
+task-001,org-demo,user-a,completed,2026-11-01T09:00:00Z,2026-11-02T09:00:00Z,2026-11-03T09:00:00Z
+task-002,org-demo,user-b,in_progress,2026-11-01T10:00:00Z,,2026-11-02T10:00:00Z
+task-003,org-demo,user-a,open,2026-11-03T08:30:00Z,,

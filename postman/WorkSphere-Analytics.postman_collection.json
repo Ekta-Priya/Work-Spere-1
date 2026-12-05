@@ -1,0 +1,86 @@
+{
+  "info": {
+    "_postman_id": "f46e867e-6cb2-4d80-a22c-0f0b801c0001",
+    "name": "WorkSphere Analytics API (implemented endpoints)",
+    "description": "FastAPI analytics and operations routes. Core Express routes are documented in WorkSphere-Business.postman_collection.json.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "serviceToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/healthz"
+      }
+    },
+    {
+      "name": "Readiness",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/readyz"
+      }
+    },
+    {
+      "name": "Project health",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Service-Token",
+            "value": "{{serviceToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organization_id\": \"org-a\",\n  \"tasks\": [\n    {\n      \"status\": \"completed\",\n      \"created_at\": \"2026-01-01T00:00:00Z\",\n      \"completed_at\": \"2026-01-02T00:00:00Z\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/v1/analytics/project-health"
+      }
+    },
+    {
+      "name": "Workload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Service-Token",
+            "value": "{{serviceToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organization_id\": \"org-a\",\n  \"tasks\": [\n    {\n      \"assignee_id\": \"user-1\",\n      \"status\": \"in_progress\",\n      \"is_overdue\": false\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/v1/analytics/workload"
+      }
+    }
+  ]
+}
