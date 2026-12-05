@@ -59,6 +59,7 @@ describe("dashboard team and notification controls", () => {
   it("creates a project with its selected team", async () => {
     renderDashboard();
     await screen.findByLabelText("Project name");
+    await screen.findByRole("option", { name: "Design" });
     fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Launch" } });
     fireEvent.change(screen.getByLabelText("Project team"), { target: { value: team.id } });
     fireEvent.submit(screen.getByLabelText("Project name").closest("form")!);

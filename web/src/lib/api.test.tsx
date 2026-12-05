@@ -1,9 +1,25 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { refreshAccessToken, setAccessToken } from "./api";
+import { getApiBaseUrl, refreshAccessToken, setAccessToken } from "./api";
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   setAccessToken(null);
+});
+
+describe("getApiBaseUrl", () => {
+  it("uses same-origin requests in production when no API URL is configured", () => {
+    const previousApiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+    delete process.env.NEXT_PUBLIC_API_BASE_URL;
+    vi.stubEnv("NODE_ENV", "production");
+
+    try {
+      expect(getApiBaseUrl()).toBe("");
+    } finally {
+      if (previousApiBaseUrl === undefined) delete process.env.NEXT_PUBLIC_API_BASE_URL;
+      else process.env.NEXT_PUBLIC_API_BASE_URL = previousApiBaseUrl;
+    }
+  });
 });
 
 describe("refreshAccessToken", () => {

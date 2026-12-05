@@ -10,6 +10,7 @@
     "test:python": "python\\.venv\\Scripts\\pytest.exe python\\tests -q",
     "clean": "node scripts/clean.mjs",
     "dev:demo": "node scripts/dev-demo.mjs",
+    "start:render": "node scripts/start-render.mjs",
     "dev:api": "npm --prefix api run dev",
     "dev:api:demo": "npm --prefix api run dev:demo",
     "dev:web": "npm --prefix web run dev",

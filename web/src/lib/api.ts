@@ -1,9 +1,8 @@
 import { z } from "zod";
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000";
-
 export function getApiBaseUrl(): string {
-  return apiBaseUrl;
+  return process.env.NEXT_PUBLIC_API_BASE_URL
+    ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:4000");
 }
 
 export class ApiError extends Error {
@@ -29,7 +28,7 @@ export function getAccessToken(): string | null {
 
 async function rotateAccessToken(): Promise<string | null> {
   if (!refreshInFlight) {
-    refreshInFlight = fetch(`${apiBaseUrl}/api/v1/auth/refresh`, {
+    refreshInFlight = fetch(`${getApiBaseUrl()}/api/v1/auth/refresh`, {
       method: "POST",
       credentials: "include",
     })
@@ -61,7 +60,7 @@ export async function apiRequest<T>(
     headers.set("Content-Type", "application/json");
   }
   if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
-  const response = await fetch(`${apiBaseUrl}${path}`, {
+  const response = await fetch(`${getApiBaseUrl()}${path}`, {
     ...options,
     headers,
     credentials: "include",

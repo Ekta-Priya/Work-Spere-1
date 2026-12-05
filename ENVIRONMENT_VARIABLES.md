@@ -9,12 +9,14 @@
 | `DATABASE_URL_UNPOOLED` | Migration script | Optional | Direct PostgreSQL URL for schema migrations; preferred over the pooled `DATABASE_URL` when both are set |
 | `ACCESS_TOKEN_SECRET` | Express API | Yes | JWT signing secret; use a random value of at least 32 characters |
 | `APP_ORIGIN` | Express API | Yes | Exact allowed browser origin; production cookie requests require an exact `Origin` match |
-| `PORT` | Express API | Optional | HTTP listen port; defaults to 4000 |
+| `PORT` | Render web app | Optional | Public Next.js port; assigned automatically by Render |
+| `API_PORT` | Express API / Next.js proxy | Optional | Private API port; defaults to 4000 |
+| `API_HOST` | Express API | Optional | API bind host; defaults to `0.0.0.0`; use `127.0.0.1` when colocated with the web server |
 | `NODE_ENV` | Express API/worker | Optional | `production` enables secure cookies and HTTPS provider enforcement |
 | `WORKSPHERE_DEMO_MODE` | Express API | Optional | Set to `true` for non-persistent in-memory local demo mode without PostgreSQL; rejected in production |
 | `REDIS_URL` | Express API | Optional | Project-list cache; failures are logged and PostgreSQL remains authoritative |
 | `WORKSPHERE_ANALYTICS_TOKEN` | FastAPI analytics | Yes for readiness/analytics | Shared service credential, at least 32 characters; keep analytics private |
-| `NEXT_PUBLIC_API_BASE_URL` | Next.js build/browser | Yes for remote deployment | Browser-visible API origin; this value is embedded in the frontend build |
+| `NEXT_PUBLIC_API_BASE_URL` | Next.js build/browser | Optional | Browser-visible API origin, embedded in the frontend build; leave unset for same-origin requests in production |
 | `EMAIL_PROVIDER_URL` | Notification worker | Required for successful delivery | HTTPS provider endpoint in production |
 | `EMAIL_PROVIDER_TOKEN` | Notification worker | Required for successful delivery | Provider bearer credential |
 | `ATTACHMENT_ROOT` | Express API | Optional | Relative local directory for task attachment files |

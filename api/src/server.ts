@@ -14,11 +14,12 @@ if (!process.env.DATABASE_URL && !demoMode) {
   throw new Error("DATABASE_URL must be configured before starting the API");
 }
 
-const port = Number(process.env.PORT ?? 4000);
+const port = Number(process.env.API_PORT ?? process.env.PORT ?? 4000);
+const host = process.env.API_HOST ?? "0.0.0.0";
 const store = demoMode ? new MemoryStore() : new PostgresStore();
 const server = createServer(createApp(store));
-server.listen(port, "0.0.0.0", () => {
-  console.log(JSON.stringify({ level: "info", message: "api_started", port, storage: demoMode ? "memory_demo" : "postgres" }));
+server.listen(port, host, () => {
+  console.log(JSON.stringify({ level: "info", message: "api_started", host, port, storage: demoMode ? "memory_demo" : "postgres" }));
 });
 
 async function shutdown(signal: string): Promise<void> {
