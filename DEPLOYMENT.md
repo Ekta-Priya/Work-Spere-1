@@ -12,7 +12,7 @@ In Render, create **one Web Service** from the GitHub repository:
 |---|---|
 | Root Directory | Leave blank (repository root) |
 | Runtime | Node |
-| Build Command | `npm ci && npm --prefix api ci && npm --prefix web ci && npm run build` |
+| Build Command | `npm ci --include=dev && npm --prefix api ci --include=dev && npm --prefix web ci --include=dev && npm run build` |
 | Pre-Deploy Command | `npm --prefix api run db:migrate` |
 | Start Command | `npm run start:render` |
 | Health Check Path | `/readyz` |
